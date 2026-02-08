@@ -1,6 +1,27 @@
-[target.thumbv8m.main-none-eabihf]
-runner = "probe-rs run --chip RP235x"
+[env]
+DEFMT_LOG = "info"
 
+[alias]
+run-pico1 = "run --release --target thumbv6m-none-eabi --no-default-features --features pico1"
+check-pico1 = "check --release --target thumbv6m-none-eabi --no-default-features --features pico1"
+build-pico1 = "build --release --target thumbv6m-none-eabi --no-default-features --features pico1"
+run-pico2 = "run --release --target thumbv8m.main-none-eabihf --no-default-features --features pico2"
+check-pico2 = "check --release --target thumbv8m.main-none-eabihf --no-default-features --features pico2"
+build-pico2 = "build --release --target thumbv8m.main-none-eabihf --no-default-features --features pico2"
+
+[target.thumbv6m-none-eabi]
+runner = "probe-rs run --chip=RP2040"
+rustflags = [
+  "-C",
+  "link-arg=-Tlink.x",
+  "-C",
+  "link-arg=-Tdefmt.x",
+  "-C",
+  "link-arg=--gc-sections",
+]
+
+[target.thumbv8m.main-none-eabihf]
+runner = "probe-rs run --chip=RP235x"
 rustflags = [
   "-C",
   "link-arg=-Tlink.x",
@@ -8,10 +29,9 @@ rustflags = [
   "link-arg=-Tlink-rp.x",
   "-C",
   "link-arg=-Tdefmt.x",
+  "-C",
+  "link-arg=--gc-sections",
 ]
 
 [build]
 target = "thumbv8m.main-none-eabihf"
-
-[env]
-DEFMT_LOG = "info"
